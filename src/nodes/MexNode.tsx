@@ -1,15 +1,18 @@
-import { Handle, Panel, Position } from "@xyflow/react";
+
 import { useState, useEffect } from "react";
 
 export interface mexProps {
-    isConnected: boolean;
+    data: {
+        od: number;
+        connected: boolean;
+    };
 }
 
 function roundToTwo(num: number) {
     return Math.round((num) * 100) / 100;
 }
 
-export function MexNode(mexProps) {
+export function MexNode(mexProps:mexProps) {
     //console.log(mexProps);
     const connected = mexProps.data.connected;
     const base_extraction = 2;

@@ -1,6 +1,5 @@
 import { useReactFlow } from "@xyflow/react";
 import { type Node } from "@xyflow/react";
-import { nodeTypes } from "./App";
 export function useSimulateOverdrive() {
   const { getNodes, getIntersectingNodes, setNodes, addNodes } = useReactFlow();
   const nodes = getNodes();
@@ -67,6 +66,7 @@ function calculateOverdrive(grids: Grid[], setNodes: (nodes: Node[]) => void) {
       .reduce((acc, node) => {
         console.log("Node:", node);
         const energy = node.data.energy || 0;
+        //@ts-expect-error hello based departpent???
         return acc + energy;
       }, 0)
 
