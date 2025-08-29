@@ -42,13 +42,15 @@ function buildOverdriveGrids(nodes: Node[], getIntersectingNodes: (node: Node) =
       nodes_visited.set(curNode.id, true);
       cur_grid.nodes.push(curNode);
       const intersections = getIntersectingNodes(curNode)//.filter(node => !nodes_visited.get(node.id));
-      console.log("Intersections:", intersections);
+      console.log(`Intersections with ${curNode.id}`, intersections);
       //console.log({curNode, intersections});
       intersections.forEach((intersection) => {
         if (nodes_visited.get(intersection.id)) return;
-        //nodes_visited.set(intersection.id, true);
+        nodes_visited.set(intersection.id, true);
         queue.push(intersection);
       })
+      
+      //queue.shift()
     }
     od_grids.push(cur_grid);
 
